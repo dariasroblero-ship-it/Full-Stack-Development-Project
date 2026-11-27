@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Delete Driver{% endblock %}
+
+{% block content %}
+  <h1>Delete Driver</h1>
+
+  {% if error_message %}
+    <p class="error">{{ error_message }}</p>
+  {% endif %}
+
+  {% if not driver %}
+    <h2>Select a Driver to Delete</h2>
+    {% if drivers %}
+      <form method="post" action="{{ url_for('delete') }}">
+        <input type="hidden" name="action" value="select" />
+        
+        <label for="driver_id">Choose Driver:</label>
+        <select name="driver_id" id="driver_id" required>
+          <option value="" disabled selected>Select a Driver</option>
+          {% for d in drivers %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+        
+        <button type="submit">Select Driver</button>
+      </form>
+    {% else %}
+      <p>No drivers available to delete.</p>
+    {% endif %}
+
+  {% else %}
+    <div class="card warning-card">
+      <h2>Are you sure you want to delete this driver?</h2>
+      <p><strong>ID:</strong> {{ driver.id }}</p>
+      <p><strong>Name:</strong> {{ driver.name }}</p>
+      <p><strong>Team:</strong> {{ driver.team }}</p>
+      <p><strong>Country:</strong> {{ driver.country }}</p>
+
+      <form method="post" action="{{ url_for('delete') }}">
+        <input type="hidden" name="action" value="confirm_delete" />
+        <input type="hidden" name="driver_id" value="{{ driver.id }}" />
+        
+        <button type="submit" class="btn-danger">Confirm Delete</button>
+        <a href="{{ url_for('delete') }}" class="btn">Cancel</a>
+      </form>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Update Driver{% endblock %}
+
+{% block content %}
+  <h1>Update Driver</h1>
+
+  {% if error_message %}
+    <p class="error">{{ error_message }}</p>
+  {% endif %}
+
+  {% if driver_id is none or not driver %}
+    <h2>Select a Driver to Edit</h2>
+    {% if drivers %}
+      <form method="post" action="{{ url_for('update') }}">
+        <label for="driver_id">Choose Driver:</label>
+        <select name="driver_id" id="driver_id" required>
+          <option value="" disabled selected>Select a Driver</option>
+          {% for d in drivers %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Select</button>
+      </form>
+    {% else %}
+      <p>No drivers available to update.</p>
+    {% endif %}
+
+  {% else %}
+    <form method="post" action="{{ url_for('update', driver_id=driver.id) }}" class="driver-form">
+      <div>
+        <label for="name">Name:</label>
+        <input id="name" type="text" name="name" value="{{ driver.name }}" required />
+      </div>
+
+      <div>
+        <label for="age">Age:</label>
+        <input id="age" type="number" name="age" min="1" value="{{ driver.age }}" required />
+      </div>
+
+      <div>
+        <label for="team">Team:</label>
+        <input id="team" type="text" name="team" value="{{ driver.team }}" required />
+      </div>
+
+      <div>
+        <label for="country">Country:</label>
+        <input id="country" type="text" name="country" value="{{ driver.country }}" required />
+      </div>
+
+      <div>
+        <label for="image_url">Image URL:</label>
+        <input id="image_url" type="text" name="image_url" value="{{ driver.image_url }}" required />
+      </div>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  {% endif %}
+{% endblock %}
