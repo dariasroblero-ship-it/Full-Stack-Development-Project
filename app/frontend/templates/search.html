@@ -2,9 +2,24 @@
 {% block title %}Search{% endblock %} 
 
 {% block content %}
-    <h1>Search Driver</h1>
-    <form action="get">
-        <input type="search" name="" value="query" placeholder="Search Driver">
-        <button type="submit">Search</button>
-    </form>
+  <h1>Search Driver</h1>
+  <form method="get", action="{{ url_for('search')}}" class="search_form">
+      <label for="driver_id">Driver ID:</label>
+      <input id="driver_id", type="number", name="id", min="1", value="{{ id }}", required/>
+      <button type="submit">Search</button>
+  </form>
+
+  {% if error_message %}
+    <p class="error">{{ error_message }}</p>
+  {% elif driver %}
+    <div class="driver-card">
+      {% if driver.image_url %}
+        <img src="{{ driver.image_url }}" alt="{{ driver.name }}" width="150" />
+      {% endif %}
+      <h2>{{ driver.name }}</h2>
+      <p><strong>Team:</strong> {{ driver.team }}</p>
+      <p><strong>Age:</strong> {{ driver.age }}</p>
+      <p><strong>Country:</strong> {{ driver.country }}</p>
+    </div>
+  {% endif %}
 {% endblock %}

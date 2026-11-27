@@ -3,4 +3,20 @@
 
 {% block content %}
     <h1>Preview of Drivers</h1>
+
+    <div class="driver-grid">
+    {% for driver in drivers %}
+      <div class="driver-card">
+        {% if driver.image_url %}
+          <img src="{{ driver.image_url }}" alt="{{ driver.name }}" width="150" />
+        {% endif %}
+        <h2>{{ driver.name }}</h2>
+        <p><strong>Team:</strong> {{ driver.team }}</p>
+        <p><strong>Age:</strong> {{ driver.age }}</p>
+        <p><strong>Country:</strong> {{ driver.country }}</p>
+      </div>
+    {% else %}
+      <p>No drivers found in the database.</p>
+    {% endfor %}
+  </div>
 {% endblock %}
