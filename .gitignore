@@ -2,6 +2,8 @@ __pycache__/
 
 .venv/
 
+.pytest_cache
+
 fastapi dev app\backend\main.py
 
 flask --app app/frontend/app run

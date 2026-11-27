@@ -8,6 +8,7 @@ from fastapi.responses import RedirectResponse
 from app.backend.routers import endpoints
 from app.backend.scripts.populate_db import populate
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     populate()

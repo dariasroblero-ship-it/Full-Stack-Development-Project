@@ -9,6 +9,7 @@ from sqlalchemy.pool import StaticPool
 from app.backend.database import Base, get_db
 from app.backend.main import app
 
+
 test_engine = create_engine(
     "sqlite:///:memory:",
     connect_args={"check_same_thread": False},

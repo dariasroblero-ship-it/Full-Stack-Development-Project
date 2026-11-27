@@ -1,9 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for
 import requests
 
+
 app = Flask(__name__, template_folder="templates")
 
 BACKEND_URL = "http://127.0.0.1:8000"
+
 
 @app.route("/")
 def home():
@@ -13,9 +15,7 @@ def home():
         drivers = response.json()[:4]
     except requests.RequestException:
         drivers = []
-
     return render_template("index.html", drivers=drivers)
-
 
 @app.route("/search")
 def search():

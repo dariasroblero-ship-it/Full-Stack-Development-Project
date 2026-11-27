@@ -8,6 +8,7 @@ from app.backend.database import get_db
 from app.backend.models import Formula1Drivers
 from app.backend.schemas import DriverCreate, DriverResponse, DriverUpdate
 
+
 router = APIRouter(prefix="/drivers", tags=["drivers"])
 
 NOT_FOUND_DETAIL = "Driver not found"
@@ -15,6 +16,7 @@ CONFLICT_DETAIL = "Driver already exists"
 
 NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": NOT_FOUND_DETAIL}}
 CONFLICT: dict[int | str, dict[str, Any]] = {409: {"description": CONFLICT_DETAIL}}
+
 
 def get_driver_or_404(driver_id: int, db: Session) -> Formula1Drivers:
     driver = db.query(Formula1Drivers).filter(Formula1Drivers.id == driver_id).first()
@@ -34,7 +36,7 @@ def check_for_duplicate(name: str, db: Session, ignore_id: int | None = None) ->
 @router.get("/", response_model=list[DriverResponse])
 def read_drivers(
     name: str | None = Query(None, description="Filter F1 Drivers"),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db)
 ):
     query = db.query(Formula1Drivers)
     if name: 
