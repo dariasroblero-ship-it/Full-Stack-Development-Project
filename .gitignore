@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 
 fastapi dev app\backend\main.py
+
+flask --app app/frontend/app run
